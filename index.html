@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Roblox Voice Chat Countdown</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Voice chat countdown</h1>
+      <p>Time left on your Roblox voice chat suspension.</p>
+
+      <section class="countdown" aria-label="Countdown">
+        <div id="time" role="timer">--</div>
+        <p id="note">Paste your settings below to start.</p>
+      </section>
+
+      <label for="input">Roblox voice settings</label>
+      <p id="hint">
+        Paste your <a href="https://voice.roblox.com/v1/settings" target="_blank" rel="noopener">voice settings response</a>
+        or just the <code>bannedUntil</code> timestamp.
+      </p>
+      <textarea id="input" rows="3" spellcheck="false"
+        aria-describedby="hint error" placeholder="bannedUntil: 1800000000"></textarea>
+      <p id="error" role="alert"></p>
+
+      <div class="actions">
+        <label class="option"><input id="notify" type="checkbox"> Notify me when it ends</label>
+        <button id="clear" type="button" hidden>Clear</button>
+      </div>
+      <p id="feedback" role="status"></p>
+    </main>
+  </body>
+</html>
