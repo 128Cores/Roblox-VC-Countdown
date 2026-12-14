@@ -1,0 +1,121 @@
+:root {
+  color-scheme: light dark;
+  --background: #fff;
+  --text: #1a1a1a;
+  --muted: #626262;
+  --border: #c8c8c8;
+  --accent: #b3261e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #161616;
+    --text: #eee;
+    --muted: #aaa;
+    --border: #555;
+    --accent: #ff8a80;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+
+main {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 12vh, 7rem) 1.25rem 3rem;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.65rem;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.countdown {
+  margin: 2rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+}
+
+#time {
+  font: 600 clamp(1.5rem, 6.6vw, 2.85rem)/1.25 ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+label {
+  font-weight: 600;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  margin: 0.65rem 0;
+  padding: 0.75rem;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: inherit;
+  font: 0.9rem/1.5 ui-monospace, monospace;
+}
+
+.actions, .option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.actions {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.option {
+  font-weight: 400;
+  cursor: pointer;
+}
+
+input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+a, button, #error {
+  color: var(--accent);
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#feedback, #error {
+  font-size: 0.9rem;
+}
+
+#feedback:not(:empty), #error:not(:empty) {
+  margin-block: 0.5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
